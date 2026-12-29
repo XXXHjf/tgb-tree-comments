@@ -1,0 +1,200 @@
+/* Share the article column with the site's fixed quick-action bar. */
+html.tgr-enhanced {
+  --tgr-page-width: min(1680px, calc(100% - 112px));
+  --tgr-aside-width: 300px;
+  --tgr-column-gap: 32px;
+}
+html.tgr-enhanced .content-sub {
+  width: var(--tgr-page-width) !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+  margin-inline: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--tgr-aside-width);
+  column-gap: var(--tgr-column-gap);
+  align-items: start;
+}
+html.tgr-enhanced .content-sub > :is(.content-left, .content-right) {
+  grid-row: 1;
+  min-width: 0;
+  width: auto !important;
+  margin: 0 !important;
+  float: none !important;
+  justify-self: stretch;
+}
+html.tgr-enhanced .content-sub > .content-left {
+  grid-column: 1;
+  anchor-name: --tgr-article-column;
+}
+html.tgr-enhanced .content-sub > .content-right {
+  grid-column: 2;
+  position: sticky !important;
+  inset: 76px auto auto !important;
+}
+html.tgr-enhanced .content-right > .content-right-data {
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  width: auto !important;
+}
+html.tgr-enhanced .content-left > :is(#headerggContent, .article-content, .comment-content) {
+  width: auto !important;
+  min-width: 0;
+  float: none !important;
+  box-sizing: border-box;
+}
+html.tgr-enhanced .content-left > :is(.article-content, .comment-content) {
+  display: flow-root;
+}
+html.tgr-enhanced .article-content img {
+  max-width: 100%;
+}
+html.tgr-enhanced #article-float {
+  box-sizing: border-box !important;
+  left: calc((100% - var(--tgr-page-width)) / 2) !important;
+  right: auto !important;
+  width: calc(var(--tgr-page-width) - var(--tgr-aside-width) - var(--tgr-column-gap)) !important;
+  margin-inline: 0 !important;
+}
+@supports (width: anchor-size(width)) {
+  html.tgr-enhanced #article-float {
+    position-anchor: --tgr-article-column;
+    left: anchor(left, calc((100% - var(--tgr-page-width)) / 2)) !important;
+    width: anchor-size(width, calc(var(--tgr-page-width) - var(--tgr-aside-width) - var(--tgr-column-gap))) !important;
+  }
+}
+@media (max-width: 1100px) {
+  html.tgr-enhanced {
+    --tgr-page-width: calc(100% - 24px);
+    --tgr-column-gap: 16px;
+  }
+}
+@media (max-width: 800px) {
+  html.tgr-enhanced {
+    --tgr-aside-width: 0px;
+    --tgr-column-gap: 0px;
+  }
+  html.tgr-enhanced .content-sub { grid-template-columns: minmax(0, 1fr); }
+  html.tgr-enhanced .content-sub > .content-right {
+    grid-area: 2 / 1;
+    position: static !important;
+    margin-top: 16px !important;
+  }
+}
+#tgr-root{clear:both;color:inherit;font:inherit;background:#fff;margin:0 0 16px;min-width:0;width:100%!important;max-width:none!important;box-sizing:border-box;scroll-margin-top:80px}
+#tgr-root [hidden]{display:none!important}
+#tgr-root .tgr-toolbar{padding:12px 0;border-bottom:1px solid #eee;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff}
+#tgr-root button,#tgr-root select,#tgr-root input{font-family:inherit;font-size:13px;box-sizing:border-box}
+#tgr-root button{cursor:pointer;background:#fff;border:1px solid #ddd;border-radius:3px;padding:5px 10px;line-height:1.6;color:#666}
+#tgr-root button:hover{color:#4793f1;border-color:#4793f1}
+#tgr-root button:disabled{opacity:.5;cursor:default}
+#tgr-root button:focus-visible,#tgr-root a:focus-visible,#tgr-root input:focus-visible{outline:2px solid #4793f1;outline-offset:3px}
+#tgr-root .tgr-primary,#tgr-root .tgr-active{background:#4793f1;border-color:#4793f1;color:#fff}
+#tgr-root .tgr-primary:hover,#tgr-root .tgr-active:hover{color:#fff}
+#tgr-root .tgr-label{font-size:15px;color:#333;font-weight:600;margin-right:6px}
+#tgr-root .tgr-search{flex:1;min-width:150px;max-width:280px;border:1px solid #ddd;padding:7px 9px;border-radius:3px;height:34px}
+#tgr-root select{height:32px;border:1px solid #ddd;border-radius:3px;background:#fff;color:#666;padding:0 6px}
+#tgr-root .tgr-status{font-size:12px;color:#9299a2;padding:8px 0;line-height:1.8;border-bottom:1px solid #f1f1f1}
+#tgr-root .tgr-status.tgr-error{color:#c74639}
+#tgr-root .tgr-comments{clear:both;width:100%!important}
+#tgr-root .comment-data{padding:14px 0;border-bottom:1px solid #eee;overflow:visible;display:block;scroll-margin-top:90px;width:100%!important;max-width:none!important;box-sizing:border-box}
+#tgr-root .tgr-message{display:flex;gap:10px;align-items:flex-start;width:100%;max-width:none;min-width:0;box-sizing:border-box}
+#tgr-root .tgr-avatar{display:block;flex:0 0 32px;width:32px;height:32px;border-radius:50%;object-fit:cover;margin-top:1px}
+#tgr-root .tgr-message-main{min-width:0;flex:1}
+#tgr-root .tgr-message-line{font-size:16px;line-height:1.75;color:#292f36;overflow-wrap:anywhere}
+#tgr-root .tgr-name{color:#657586;font-size:14px;font-weight:500;text-decoration:none}
+#tgr-root .tgr-op{font-size:11px;color:#4793f1;margin-left:5px}
+#tgr-root .tgr-colon{color:#84909d;margin-right:3px}
+#tgr-root .comment-data-text{display:inline!important;margin:0!important;padding:0!important;font-size:16px;line-height:1.75;color:#292f36;overflow-wrap:anywhere;white-space:normal}
+#tgr-root .comment-data-text>p:first-child,#tgr-root .comment-data-text>div:first-child{display:inline}
+#tgr-root .comment-data-text p{margin:4px 0}
+#tgr-root .tgr-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;line-height:22px;color:#9299a2;margin:5px 0 0}
+#tgr-root .tgr-floor,#tgr-root .tgr-interaction{font-size:12px;color:#9299a2;text-decoration:none;white-space:nowrap}
+#tgr-root button.tgr-interaction,#tgr-root button.tgr-link{border:0;background:none;border-radius:0;padding:0;line-height:22px;font-size:12px;color:#9299a2}
+#tgr-root .tgr-floor:hover,#tgr-root .tgr-interaction:hover,#tgr-root button.tgr-link:hover{color:#4793f1}
+#tgr-root .tgr-warning{color:#a58454;font-size:11px}
+#tgr-root .tgr-image{max-width:min(100%,720px);height:auto;display:block;margin:8px 0}
+#tgr-root img.tgr-face{width:26px!important;height:26px!important;max-width:26px;vertical-align:middle;display:inline-block;margin:0 2px}
+#tgr-root .tgr-quote{max-width:100%;margin:7px 0 0;border-left:2px solid #e1e5e9;background:#f8f9fa;padding:5px 10px;font-size:12px;color:#8b949e;line-height:1.65;box-sizing:border-box}
+#tgr-root .tgr-quote-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tgr-root .tgr-empty{padding:30px 12px;text-align:center;color:#999;font-size:14px;line-height:2}
+#tgr-root .tgr-footer{padding:18px 0;text-align:center;font-size:12px;color:#9299a2}
+#tgr-root .tgr-page-number{margin:0 16px}
+#tgr-root .tgr-page-help{display:block;margin-top:10px;font-size:11px}
+#tgr-root .tgr-branch{margin:12px 0;padding:12px 16px;background:#fff;border-top:1px solid #e5e8eb;border-bottom:1px solid #e5e8eb}
+#tgr-root .tgr-branch-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:10px}
+#tgr-root .tgr-branch-head strong{font-size:15px;color:#666;margin-right:auto}
+#tgr-root .tgr-branch>small{font-size:11px;color:#9299a2}
+#tgr-root .tgr-highlight{background:#fffbe9}
+@media(max-width:800px){#tgr-root .tgr-toolbar{gap:6px}#tgr-root .tgr-search{max-width:none}#tgr-root .tgr-avatar{width:26px;height:26px;flex-basis:26px}#tgr-root .tgr-message{gap:8px}#tgr-root .tgr-meta{gap:10px}#tgr-root .tgr-branch{padding:10px 4px}}
+
+#tgr-root .tgr-node{position:relative;--step:clamp(20px,3vw,44px)}
+#tgr-root .tgr-node>.tgr-message{padding:7px 0 9px;min-height:0;position:relative}
+#tgr-root .tgr-node .tgr-avatar{width:30px;height:30px;flex-basis:30px}
+#tgr-root .tgr-node>.tgr-message:not(:has(.tgr-avatar)){padding-left:40px}
+#tgr-root .tgr-current{color:#ac4969}
+#tgr-root .tgr-children{margin-left:14px}
+#tgr-root .tgr-children>.tgr-node{padding-left:var(--step)}
+#tgr-root .tgr-children>.tgr-node:before{content:'';position:absolute;left:0;top:0;width:var(--step);height:22px;border-left:2px solid #d8dce0;border-bottom:2px solid #d8dce0;border-bottom-left-radius:12px}
+#tgr-root .tgr-children>.tgr-node:not(:last-child):after{content:'';position:absolute;left:0;top:0;bottom:0;border-left:2px solid #d8dce0}
+#tgr-root .tgr-node:has(>.tgr-children)>.tgr-message:after{content:'';position:absolute;left:14px;top:37px;bottom:0;border-left:2px solid #d8dce0}
+#tgr-root button.tgr-node-toggle{position:relative;z-index:1;display:block;margin:-20px 0 0 5px;padding:0;width:20px;height:20px;line-height:16px;border-radius:50%;border:1px solid #b6bec6;background:white;color:#636d77}
+#tgr-root .tgr-branch-head{position:sticky;top:0;background:white;z-index:2}
+
+
+/* The feed uses a compact byline; tree messages keep names beside the reply. */
+#tgr-root .tgr-comments > article.comment-data {
+  padding: 12px 4px;
+  border-bottom: 1px solid #e5eaf0;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+#tgr-root .tgr-byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  margin-bottom: 3px;
+  line-height: 18px;
+}
+#tgr-root .tgr-byline .tgr-name { color: #35495c; font-weight: 650; }
+#tgr-root .tgr-byline time, #tgr-root .tgr-byline .tgr-floor {
+  color: #647486;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#tgr-root .tgr-byline .tgr-op {
+  margin: 0;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #edf3f9;
+  color: #486688;
+}
+#tgr-root .tgr-byline + .comment-data-text {
+  display: block !important;
+  line-height: 1.55;
+  color: #192735;
+}
+#tgr-root .tgr-comments > article > .tgr-message .tgr-quote {
+  width: fit-content;
+  max-width: min(100%, 78ch);
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-color: #bdcddd;
+  border-radius: 0 5px 5px 0;
+  background: #f4f7fa;
+  color: #536476;
+  overflow-wrap: anywhere;
+}
+#tgr-root .tgr-comments > article > .tgr-message .tgr-meta { gap: 12px; margin-top: 4px; }
+#tgr-root button.tgr-tree-entry {
+  padding: 0 9px;
+  border-radius: 6px;
+  background: #edf4fc;
+  color: #255d98;
+  font-weight: 550;
+}
+#tgr-root button.tgr-tree-entry:hover, #tgr-root button.tgr-tree-entry[aria-expanded="true"] {
+  background: #dceafa;
+  color: #164b82;
+}
+#tgr-root .tgr-node .tgr-meta { margin-top: 1px; }

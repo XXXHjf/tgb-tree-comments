@@ -1,0 +1,3 @@
+# Keep distributed bytes identical to the ZIP and checksums.
+/packages/tgb-enhanced-reader/* text eol=lf
+/packages/*.zip binary

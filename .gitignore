@@ -1,0 +1,24 @@
+prototype/node_modules/
+prototype/.npm-cache/
+**/__pycache__/
+extension/test/node_modules/
+extension/test/.npm-cache/
+**/server.*.log
+
+# Private notes, diagnostics, captured pages and generated reports.
+/docs/*
+!/docs/screenshots/
+/docs/screenshots/*
+!/docs/screenshots/reader.png
+!/docs/screenshots/tree.png
+/experiments/*.json
+/prototype/
+/extension/test/fixtures/
+/extension/test/reader.test.cjs
+
+# Local guides and builds may contain references to live threads.
+/README.md
+/extension/README.md
+/extension/build_package.py
+/dist/
+*.bundle
