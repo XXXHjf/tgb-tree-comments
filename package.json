@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "check": "npm --prefix extension/test ci && npm --prefix extension/test test && python -B -m unittest discover -s experiments -p \"test_*.py\" && python -B extension/build_public.py && python -B extension/verify_public.py"
+  }
+}
