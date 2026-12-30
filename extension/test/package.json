@@ -1,1 +1,12 @@
-{"private":true,"scripts":{"test":"node --test *.test.cjs"},"devDependencies":{"jsdom":"26.1.0"}}
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "27.3.0"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  }
+}

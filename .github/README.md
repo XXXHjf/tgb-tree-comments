@@ -37,16 +37,13 @@
 
 ## 开发
 
-从仓库根目录执行以下命令。测试使用 Node.js 和 npm，打包和引用匹配测试使用 Python 3。
+从仓库根目录执行以下命令。开发检查需要 Node.js 20.19 或更新版本、npm 和 Python 3。
 
 ```sh
-cd extension/test
-npm ci
-npm test
-cd ../..
-python -B -m unittest discover -s experiments -p "test_*.py"
-python extension/build_public.py
+npm run check
 ```
+
+这条命令会安装扩展测试依赖，运行 Node.js 与 Python 离线测试，并重建后校验公开扩展包。需要分步执行时，再进入 `extension/test` 运行 `npm ci && npm test`，然后运行 Python 实验和 `python extension/build_public.py`。
 
 扩展测试在本地模拟分页和用户操作，使用虚构数据，无需登录论坛。引用匹配的离线实验见[实验说明](../experiments/README.md)。
 
