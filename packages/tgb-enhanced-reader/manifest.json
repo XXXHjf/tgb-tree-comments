@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "淘股吧增强阅读",
   "version": "0.5.7",
-  "description": "在淘股吧原帖内倒序阅读作者回复，并沿真实引用展开上下文。",
+  "description": "在淘股吧原帖内倒序阅读作者回复，并按原站引用信息展开上下文。",
   "permissions": ["storage", "unlimitedStorage"],
   "content_scripts": [{
     "matches": ["https://www.tgb.cn/a/*", "https://tgb.cn/a/*"],

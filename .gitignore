@@ -21,3 +21,4 @@ extension/test/.npm-cache/
 /extension/build_package.py
 /dist/
 *.bundle
+/POLISH_REPORT.md
